@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Байланыс шеберлері</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#eef4ff;color:#17233c;margin:0;padding:8px}
+#app{max-width:640px;margin:auto;background:#fff;border-radius:16px;padding:14px}
+h2{margin:4px 0 10px;font-size:20px}
+button{padding:11px 14px;margin:4px;font-size:16px;border:2px solid #c5d5f5;border-radius:10px;background:#fff;color:#17233c;cursor:pointer}
+.wide{display:block;width:100%;margin:8px 0;text-align:left}
+.back{background:#2d5bd0;color:#fff;border:0}
+svg{display:block;width:100%;max-height:440px;background:#f8faff;border-radius:12px}
+.msg{font-weight:600;min-height:22px;margin:8px 0}
+.good{color:#1d7a32}.bad{color:#c02f2f}
+input[type=range]{width:100%}
+input[type=number]{width:60px;font-size:18px;padding:6px}
+
+body{background:linear-gradient(135deg,#1a0b3b,#10245c,#063a4a,#2b0a4f);background-size:400% 400%;animation:bg 16s ease infinite;color:#f4f7ff;min-height:100vh;overflow-x:hidden}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+#app{position:relative;z-index:2;background:rgba(14,18,48,.82);border:2px solid #6d5dfc;box-shadow:0 0 30px rgba(109,93,252,.55)}
+h2{color:#ffd84d;text-shadow:0 0 12px rgba(255,216,77,.6)}
+button{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;border:0;font-weight:700;box-shadow:0 4px 0 #1e1b4b;transition:transform .15s,filter .15s}
+button:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.2)}
+button:active{transform:translateY(3px);box-shadow:none}
+.wide{font-size:18px;padding:16px;text-align:center;animation:pop .45s both}
+.wide:nth-of-type(4n+1){background:linear-gradient(135deg,#db2777,#f97316)}
+.wide:nth-of-type(4n+2){background:linear-gradient(135deg,#7c3aed,#2563eb)}
+.wide:nth-of-type(4n+3){background:linear-gradient(135deg,#0d9488,#16a34a)}
+.wide:nth-of-type(4n){background:linear-gradient(135deg,#0284c7,#4f46e5)}
+.back{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.9)}}
+svg{background:radial-gradient(circle,#1e2a6b,#0a0e27);border:1px solid #38bdf8}
+.good{color:#4ade80}.bad{color:#ff7b8a}
+input[type=number]{background:#0a0e27;color:#fff;border:2px solid #38bdf8;border-radius:8px}
+input[type=range]{accent-color:#f472b6}
+#stars{position:fixed;top:8px;right:10px;z-index:5;background:#2b0a4f;border:2px solid #ffd84d;color:#ffd84d;font-weight:800;border-radius:20px;padding:6px 12px}
+.fx{position:fixed;pointer-events:none;z-index:1;border-radius:50%}
+.float{opacity:.22;animation:fl linear infinite}
+@keyframes fl{from{transform:translateY(110vh)}to{transform:translateY(-20vh) rotate(360deg)}}
+.conf{z-index:6;width:9px;height:9px;animation:cf 1.4s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="stars">⭐ 0</div>
+<div id="app"></div>
+<script>
+var app=document.getElementById("app"),NS="http://www.w3.org/2000/svg";
+function el(tag,text,cls,parent){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;(parent||app).appendChild(e);return e}
+function btn(t,f,cls,parent){var b=el("button",t,cls,parent);b.onclick=f;return b}
+function sv(tag,at,parent){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);parent.appendChild(e);return e}
+function page(title,back){app.innerHTML="";if(back)btn("⬅ Кері",back,"back");el("h2",title)}
+var won={},total=0;
+function msg(m,text,ok){var old=m.textContent;m.textContent=text;m.className="msg "+(ok?"good":"bad");
+ if(ok&&old!==text&&/Дұрыс|түзілді|үзілді/.test(text))reward(text)}
+function reward(text){var h=app.querySelector("h2"),key=(h?h.textContent:"")+text;
+ if(!won[key]){won[key]=1;total++;document.getElementById("stars").textContent="⭐ "+total}
+ var c=["#ffd84d","#f472b6","#38bdf8","#4ade80","#a78bfa"];
+ for(var i=0;i<50;i++){var d=document.createElement("div");d.className="fx conf";d.style.left="50%";d.style.top="45%";d.style.background=c[i%5];
+  d.style.setProperty("--x",(Math.random()*360-180)+"px");d.style.setProperty("--y",(Math.random()*420-210)+"px");
+  document.body.appendChild(d);setTimeout(function(x){x.remove()},1500,d)}}
+["#f472b6","#38bdf8","#4ade80","#ffd84d","#a78bfa"].forEach(function(col,n){for(var k=0;k<3;k++){var d=document.createElement("div"),z=12+Math.random()*34;
+ d.className="fx float";d.style.cssText="width:"+z+"px;height:"+z+"px;background:"+col+";left:"+Math.random()*95+"%;top:0;animation-duration:"+(12+Math.random()*16)+"s;animation-delay:-"+Math.random()*20+"s";
+ document.body.appendChild(d)}})
+
+/* ---------- Молекулалар: атом [таңба,x,y], байланыс [i,j,еселік,донор] ---------- */
+function M(name,atoms,bonds,note){return{n:name,a:atoms,b:bonds,note:note}}
+function di(n,x,y,o){return M(n,[[x,0,0],[y,1.4,0]],[[0,1,o||1]])}
+function star(n,c,list,note){ /* орталық атом және көршілері: [таңба,бұрыш,еселік,донор атом] */
+ var a=[[c,0,0]],b=[];list.forEach(function(l,i){var r=l[1]*Math.PI/180;a.push([l[0],1.3*Math.cos(r),1.3*Math.sin(r)]);
+ b.push([0,i+1,l[2]||1,l[3]==="c"?0:l[3]==="o"?i+1:null])});return M(n,a,b,note)}
+function addH(m,i,dx,dy){var p=m.a[i];m.a.push(["H",p[1]+dx,p[2]+dy]);m.b.push([i,m.a.length-1,1]);return m}
+function ring(){var a=[],b=[];for(var i=0;i<8;i++){var r=i*Math.PI/4;a.push(["S",1.6*Math.cos(r),1.6*Math.sin(r)]);b.push([i,(i+1)%8,1])}return M("S₈",a,b)}
+function glucose(){var a=[],b=[],i;for(i=0;i<6;i++)a.push(["C",0,i*1.15]);for(i=0;i<5;i++)b.push([i,i+1,1]);
+ var m=M("C₆H₁₂O₆",a,b,"Ашық тізбекті түрі (глюкоза).");
+ function add(s,p,dx,dy,o){a.push([s,a[p][1]+dx,a[p][2]+dy]);b.push([p,a.length-1,o||1]);return a.length-1}
+ add("O",0,1.1,-.6,2);add("H",0,-1.1,-.6);
+ for(i=1;i<5;i++){var s=i===2?-1:1;add("H",i,-s*1.1,0);var o=add("O",i,s*1.1,0);add("H",o,s*1,0)}
+ add("H",5,-1.1,0);add("H",5,0,1.1);var o6=add("O",5,1.1,0);add("H",o6,1,0);return m}
+
+var G=[
+["Жай бейметалл заттар",[di("H₂","H","H"),di("O₂","O","O",2),di("N₂","N","N",3),di("F₂","F","F"),di("Cl₂","Cl","Cl"),di("Br₂","Br","Br"),di("I₂","I","I"),ring(),
+ M("P₄",[["P",0,-1.7],["P",-1.5,.9],["P",1.5,.9],["P",0,0]],[[0,1,1],[1,2,1],[0,2,1],[0,3,1],[1,3,1],[2,3,1]])]],
+["Бейметалдардың сутекті қосылыстары",[di("HCl","H","Cl"),di("HF","H","F"),di("HBr","H","Br"),di("HI","H","I"),
+ star("H₂S","S",[["H",40],["H",140]]),star("NH₃","N",[["H",30],["H",90],["H",150]])]],
+["Бейметалдардың оксидтері",[star("CO₂","C",[["O",180,2],["O",0,2]]),
+ M("CO",[["C",0,0],["O",1.4,0]],[[0,1,3,1]]),
+ star("SO₂","S",[["O",150,2],["O",30,2]]),star("SO₃","S",[["O",-90,2],["O",30,2],["O",150,2]]),
+ star("NO₂","N",[["O",150,2],["O",30,1,"c"]],"N атомында бір дара электрон қалады."),
+ star("SiO₂","Si",[["O",0],["O",90],["O",180],["O",270]],"SiO₂ – молекула емес, атомдық кристалл. Бұл тордың бір бөлігі: әр O келесі Si-мен байланысады."),
+ star("H₂O","O",[["H",38],["H",142]])]],
+["Қышқылдар",[
+ addH(addH(star("H₂SO₄","S",[["O",-90,2],["O",90,2],["O",180],["O",0]]),3,-1,0),4,1,0),
+ addH(star("HNO₃","N",[["O",-60,2],["O",60,1,"c"],["O",180]]),3,-1,0),
+ addH(addH(star("H₂CO₃","C",[["O",-90,2],["O",30],["O",150]]),2,.9,.5),3,-.9,.5),
+ addH(addH(addH(star("H₃PO₄","P",[["O",-90,2],["O",0],["O",90],["O",180]]),2,1,0),3,0,1),4,-1,0)]],
+["Бейметалдардың галогенді қосылыстары",[star("PCl₃","P",[["Cl",20],["Cl",90],["Cl",160]]),
+ star("CCl₄","C",[["Cl",0],["Cl",90],["Cl",180],["Cl",270]]),
+ star("SF₆","S",[["F",-90],["F",-30],["F",30],["F",90],["F",150],["F",210]]),
+ star("SiCl₄","Si",[["Cl",0],["Cl",90],["Cl",180],["Cl",270]])]],
+["Көмірсутектер",[star("CH₄","C",[["H",0],["H",90],["H",180],["H",270]]),
+ M("C₂H₆",[["C",0,0],["C",1.3,0],["H",-1.1,0],["H",0,-1.1],["H",0,1.1],["H",2.4,0],["H",1.3,-1.1],["H",1.3,1.1]],[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]]),
+ M("C₂H₄",[["C",0,0],["C",1.4,0],["H",-.7,-.9],["H",-.7,.9],["H",2.1,-.9],["H",2.1,.9]],[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]),
+ M("C₂H₂",[["C",0,0],["C",1.4,0],["H",-1.2,0],["H",2.6,0]],[[0,1,3],[0,2,1],[1,3,1]])]],
+["Оттекті органикалық қосылыстар",[
+ M("CH₃OH",[["C",0,0],["O",1.3,0],["H",-1.1,0],["H",0,-1.1],["H",0,1.1],["H",2.4,0]],[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1]]),
+ M("C₂H₅OH",[["C",0,0],["C",1.3,0],["O",2.6,0],["H",-1.1,0],["H",0,-1.1],["H",0,1.1],["H",1.3,-1.1],["H",1.3,1.1],["H",3.7,0]],[[0,1,1],[1,2,1],[0,3,1],[0,4,1],[0,5,1],[1,6,1],[1,7,1],[2,8,1]]),
+ M("CH₃COOH",[["C",0,0],["C",1.3,0],["O",2,-1],["O",2.2,.8],["H",-1.1,0],["H",0,-1.1],["H",0,1.1],["H",3.3,.8]],[[0,1,1],[1,2,2],[1,3,1],[0,4,1],[0,5,1],[0,6,1],[3,7,1]]),
+ glucose()]]];
+
+/* ---------- Басты бет ---------- */
+function home(){page("🧪 Байланыс шеберлері ⚛️");el("p","Атомдар әлеміне қош келдің! Тапсырмаларды орындап, ⭐ жина.");
+ [["⚡ 1-кезең: Электрондарды жылжыт",stage1],["🔗 2-кезең: σ және π байланыс",stage2],["💥 3-кезең: Байланыс энергиясы",stage3],["📐 4-кезең: Байланыс бұрышы",stage4]]
+ .forEach(function(s){btn(s[0],s[1],"wide")})}
+
+/* ---------- 1-кезең ---------- */
+function stage1(){page("1-кезең. Ұяшықты таңда",home);G.forEach(function(g,i){btn(g[0],function(){group(i)},"wide")})}
+function group(i){page(G[i][0],stage1);G[i][1].forEach(function(m){btn(m.n,function(){molecule(i,m)})})}
+
+function molecule(gi,m){
+ page(m.n,function(){group(gi)});
+ el("p","Әр нүкте – бір электрон. Нүктені байланыс ортасына сүйреңіз (немесе басыңыз).");
+ var S=80,xs=m.a.map(function(a){return a[1]*S}),ys=m.a.map(function(a){return a[2]*S});
+ var x0=Math.min.apply(0,xs)-45,y0=Math.min.apply(0,ys)-45,w=Math.max.apply(0,xs)-x0+45,h=Math.max.apply(0,ys)-y0+45;
+ if(w<300){x0-=(300-w)/2;w=300}if(h<180){y0-=(180-h)/2;h=180}
+ var s=sv("svg",{viewBox:[x0,y0,w,h].join(" ")},app),todo=[],dots=[];
+ if(h>500)s.style.maxHeight="720px";
+ m.b.forEach(function(b){sv("line",{x1:xs[b[0]],y1:ys[b[0]],x2:xs[b[1]],y2:ys[b[1]],stroke:"#5b6bb5","stroke-width":2},s)});
+ var circles=m.a.map(function(a,i){var g=sv("g",{},s);g.style.cursor="pointer";
+  var c=sv("circle",{cx:xs[i],cy:ys[i],r:15,fill:a[0]==="H"?"#fff":"#ffe7a8",stroke:"#8a94ab","stroke-width":2},g);
+  sv("text",{x:xs[i],y:ys[i]+5,"text-anchor":"middle","font-size":15,"font-weight":700},g).textContent=a[0];
+  g.onclick=function(){pick(i)};return c});
+ m.b.forEach(function(b){
+  var i=b[0],j=b[1],o=b[2],don=b[3],dx=xs[j]-xs[i],dy=ys[j]-ys[i],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+  function pt(t,k,al){var off=(k-(o-1)/2)*14;return[xs[i]+dx*t-uy*off+ux*al,ys[i]+dy*t+ux*off+uy*al]}
+  for(var k=0;k<o;k++){
+   var isDA=don!=null&&k===o-1;
+   if(isDA){var t=don===i?22/L:1-22/L;electron(pt(t,k,-5),pt(.5,k,-5),i,"#d23c3c");electron(pt(t,k,5),pt(.5,k,5),i,"#d23c3c",true)}
+   else{electron(pt(22/L,k,0),pt(.5,k,-5),i,"#38bdf8");electron(pt(1-22/L,k,0),pt(.5,k,5),j,"#38bdf8")}
+  }
+ });
+ /* донор жұбын бірге жылжыту */
+ function electron(from,to,owner,col,second){
+  var g=sv("g",{},s);g.style.cursor="grab";g.style.touchAction="none";
+  sv("circle",{r:11,fill:"transparent"},g);sv("circle",{r:6,fill:don(col),stroke:"#fff","stroke-width":1},g);
+  function don(c){return c}
+  var d={g:g,from:from,to:to,done:false,pair:null};
+  d.set=function(p){g.setAttribute("transform","translate("+p[0]+","+p[1]+")")};d.set(from);
+  if(second){var f=dots[dots.length-1];d.pair=f;f.pair=d}
+  dots.push(d);todo.push(d);
+  var start=null,moved=false;
+  function loc(e){var p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(s.getScreenCTM().inverse());return[p.x,p.y]}
+  g.onpointerdown=function(e){if(d.done)return;start=loc(e);moved=false;g.setPointerCapture(e.pointerId);e.preventDefault()};
+  g.onpointermove=function(e){if(!start)return;var p=loc(e);if(Math.hypot(p[0]-start[0],p[1]-start[1])>5)moved=true;if(moved)d.set(p)};
+  g.onpointerup=function(e){if(!start)return;var p=loc(e);start=null;
+   if(!moved||Math.hypot(p[0]-to[0],p[1]-to[1])<22){move(d);if(d.pair)move(d.pair)}else d.set(from)};
+ }
+ function move(d){if(d.done)return;d.done=true;var t0=null;
+  requestAnimationFrame(function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/400);
+   d.set([d.from[0]+(d.to[0]-d.from[0])*k,d.from[1]+(d.to[1]-d.from[1])*k]);if(k<1)requestAnimationFrame(step)});
+  if(dots.every(function(x){return x.done}))msg(info,"✅ Барлық ортақ электрон жұбы түзілді!",true)}
+ var info=el("div","","msg");
+ btn("Бәрін жылжыту",function(){dots.forEach(move)});
+ btn("Қайтадан",function(){molecule(gi,m)});
+ if(m.note)el("p","ℹ️ "+m.note);
+ el("h2","Донор-акцепторлық байланыс бар ма?");
+ var da=m.b.filter(function(b){return b[3]!=null})[0],first=null,asking=false,solved=false,res;
+ btn("Жоқ, бәрі алмасу механизмі",function(){reset();
+  if(da)msg(res,"❌ Қате. Бұл молекулада донор-акцепторлық байланыс бар. Қызыл электрон жұбына қараңыз.",false);
+  else msg(res,"✅ Дұрыс! Әр атом бір электроннан береді, донор да, акцептор да жоқ.",true)});
+ btn("Иә, донор мен акцепторды белгілеймін",function(){reset();asking=true;msg(res,"Алдымен ДОНОР атомды басыңыз.",true)});
+ res=el("div","","msg");
+ function reset(){first=null;asking=false;circles.forEach(function(c){c.setAttribute("stroke","#8a94ab");c.setAttribute("stroke-width",2)})}
+ function mark(i,col){circles[i].setAttribute("stroke",col);circles[i].setAttribute("stroke-width",5)}
+ function pick(i){if(!asking)return;
+  if(first===null){first=i;mark(i,"#d23c3c");msg(res,"Енді АКЦЕПТОР атомды басыңыз.",true);return}
+  if(i===first)return;mark(i,"#2e9e44");asking=false;
+  if(!da){msg(res,"❌ Қате. Бұл молекулада барлық байланыс алмасу механизмімен түзілген.",false);return}
+  var ok=m.b.some(function(b){if(b[3]==null)return false;var acc=b[3]===b[0]?b[1]:b[0];return b[3]===first&&acc===i});
+  msg(res,ok?"✅ Дұрыс! Донор электрон жұбын, акцептор бос орбиталь береді.":"❌ Қате. Қызыл жұп қай атомнан шыққанын қараңыз да, қайта белгілеңіз.",ok)}
+}
+
+/* ---------- 2-кезең ---------- */
+function stage2(){page("2-кезең. σ мен π санын жаз",home);
+ el("p","🔴 қызыл – σ байланыс,  🔵 көк – π байланыс. Бүкіл молекуладағы санын жазыңыз.");
+ var names=["H₂","Cl₂","HCl","O₂","CO₂","C₂H₄","N₂","C₂H₂"],all=[];G.forEach(function(g){all=all.concat(g[1])});
+ names.forEach(function(n){btn(n,function(){sp(all.filter(function(m){return m.n===n})[0])})})}
+function sp(m){page(m.n,stage2);
+ var S=90,xs=m.a.map(function(a){return a[1]*S}),ys=m.a.map(function(a){return a[2]*S});
+ var x0=Math.min.apply(0,xs)-40,y0=Math.min.apply(0,ys)-50,w=Math.max.apply(0,xs)-x0+40,h=Math.max.apply(0,ys)-y0+50;
+ if(w<300){x0-=(300-w)/2;w=300}
+ var s=sv("svg",{viewBox:[x0,y0,w,h].join(" ")},app),sig=0,pi=0;
+ m.b.forEach(function(b){var i=b[0],j=b[1],dx=xs[j]-xs[i],dy=ys[j]-ys[i],L=Math.hypot(dx,dy);
+  var offs=b[2]===1?[0]:b[2]===2?[0,9]:[0,-9,9];
+  offs.forEach(function(o,k){var ox=-dy/L*o,oy=dx/L*o;sv("line",{x1:xs[i]+ox,y1:ys[i]+oy,x2:xs[j]+ox,y2:ys[j]+oy,stroke:k?"#38bdf8":"#d23c3c","stroke-width":5},s);k?pi++:sig++})});
+ m.a.forEach(function(a,i){sv("circle",{cx:xs[i],cy:ys[i],r:17,fill:"#ffe7a8",stroke:"#8a94ab"},s);sv("text",{x:xs[i],y:ys[i]+6,"text-anchor":"middle","font-size":17,"font-weight":700},s).textContent=a[0]});
+ var p=el("p","σ саны: "),a=el("input",null,null,p);a.type="number";
+ p.appendChild(document.createTextNode("   π саны: "));var c=el("input",null,null,p);c.type="number";
+ var r;btn("Тексеру",function(){var ok=a.value!==""&&c.value!==""&&+a.value===sig&&+c.value===pi;
+  msg(r,ok?"✅ Дұрыс! "+sig+"σ және "+pi+"π.":"❌ Қайта санаңыз: әр байланыста бір ғана σ болады.",ok)});
+ r=el("div","","msg")}
+
+/* ---------- 3-кезең ---------- */
+var E=[["C–C",1,.154,348],["C=C",2,.134,614],["C≡C",3,.120,839]],timer=null;
+function stage3(){page("3-кезең. Байланысты үз",home);E.forEach(function(e){btn(e[0],function(){energy(e)},"wide")})}
+function energy(e){page(e[0]+" байланысы",stage3);
+ el("p","Ұзындығы "+String(e[2]).replace(".",",")+" нм. Энергия беріп, байланысты үзіңіз.");
+ var s=sv("svg",{viewBox:"0 0 400 160"},app),half=e[2]*500,lines=[],at=[],val=0;
+ for(var k=0;k<e[1];k++)lines.push(sv("line",{stroke:"#c7d2fe","stroke-width":5},s));
+ for(k=0;k<2;k++){var g=sv("g",{},s);sv("circle",{cy:80,r:24,fill:"#ffe7a8",stroke:"#8a94ab"},g);sv("text",{y:87,"text-anchor":"middle","font-size":20,"font-weight":700},g).textContent="C";at.push(g)}
+ var lab=el("div","","msg"),bar=el("progress");bar.max=e[3];bar.style.width="100%";
+ var sl=el("input");sl.type="range";sl.min=0;sl.max=900;sl.value=0;
+ var r=el("div","","msg");
+ el("p","Жүгірткіні оңға тартыңыз →");
+ sl.oninput=function(){val=+sl.value;var br=val>=e[3];bar.value=Math.min(val,e[3]);
+  msg(r,br?"💥 Байланыс үзілді! Ол үшін "+e[3]+" кДж/моль керек.":"Байланыс әлі үзілген жоқ. Энергия жеткіліксіз.",br)};
+ sl.oninput();
+ clearInterval(timer);var t=0;
+ timer=setInterval(function(){if(!s.isConnected){clearInterval(timer);return}t++;
+  var br=val>=e[3],f=Math.min(1,val/e[3]),j=br?0:Math.sin(t*1.3)*f*7,gap=br?130:half+f*14+j;
+  at[0].setAttribute("transform","translate("+(200-gap)+",0)");at[1].setAttribute("transform","translate("+(200+gap)+",0)");
+  lines.forEach(function(l,k){var y=80+(k-(e[1]-1)/2)*11;l.setAttribute("x1",200-gap);l.setAttribute("x2",200+gap);l.setAttribute("y1",y);l.setAttribute("y2",y);l.style.display=br?"none":""});
+  lab.textContent="Берілген энергия: "+val+" кДж/моль"},40)}
+
+/* ---------- 4-кезең ---------- */
+var A=[["Сызықтық",180,"sp","CO₂, BeCl₂, C₂H₂","C","O",2],
+["Жазық үшбұрышты",120,"sp²","BF₃, BCl₃, SO₃","B","F",3],
+["Тетраэдрлік",109.5,"sp³","CH₄, CCl₄, SiH₄","C","H",4],
+["Үшбұрышты пирамидалық",107,"sp³","NH₃","N","H",3],
+["Бұрыштық",104.5,"sp³","H₂O","O","H",2]];
+function stage4(){page("4-кезең. Дұрыс бұрышты тап",home);A.forEach(function(x){btn(x[0],function(){angle(x)},"wide")})}
+function angle(x){page(x[0],stage4);
+ el("p","Гибридтенуі: "+x[2]+". Мысалы: "+x[3]+". Модель: "+({180:"CO₂",120:"BF₃","109.5":"CH₄",107:"NH₃","104.5":"H₂O"})[x[1]]+".");
+ var s=sv("svg",{viewBox:"0 0 400 300"},app),lab=el("div","","msg");
+ var sl=el("input");sl.type="range";sl.min=80;sl.max=180;sl.step=.5;sl.value=x[1]===180?90:150;
+ el("p","Жүгірткімен бұрышты өзгертіңіз. Молекула жасыл болса – дұрыс.");
+ sl.oninput=function(){var v=+sl.value,ok=v===x[1],col=ok?"#2e9e44":"#d23c3c",cx=200,cy=x[1]===120?170:140,dirs,i;
+  s.innerHTML="";
+  if(x[1]===120)dirs=[-90,-90+v,-90-v];else dirs=[90-v/2,90+v/2];
+  var extra=x[1]===109.5?[-135,-45]:x[1]===107?[-90]:[];
+  function atom(px,py,t,r){sv("circle",{cx:px,cy:py,r:r,fill:col},s);sv("text",{x:px,y:py+7,"text-anchor":"middle","font-size":19,"font-weight":700,fill:"#fff"},s).textContent=t}
+  function bond(d,dash){var r=d*Math.PI/180,px=cx+105*Math.cos(r),py=cy+105*Math.sin(r);
+   var at={x1:cx,y1:cy,x2:px,y2:py,stroke:col,"stroke-width":x[1]===180?12:6};if(dash)at["stroke-dasharray"]="8 6";sv("line",at,s);
+   if(x[1]===180)sv("line",{x1:cx,y1:cy,x2:px,y2:py,stroke:"#111942","stroke-width":4},s);atom(px,py,x[5],19)}
+  extra.forEach(function(d){bond(d,true)});dirs.forEach(function(d){bond(d)});atom(cx,cy,x[4],25);
+  var a=dirs[0]*Math.PI/180,b=dirs[1]*Math.PI/180,sweep=x[1]===120?1:1;
+  sv("path",{d:"M"+(cx+45*Math.cos(a))+" "+(cy+45*Math.sin(a))+" A45 45 0 0 "+sweep+" "+(cx+45*Math.cos(b))+" "+(cy+45*Math.sin(b)),fill:"none",stroke:col,"stroke-width":2},s);
+  msg(lab,"Бұрыш: "+String(v).replace(".",",")+"°"+(ok?" ✅ Дұрыс!":""),ok)};
+ sl.oninput()}
+home();
+</script>
+</body>
+</html>
